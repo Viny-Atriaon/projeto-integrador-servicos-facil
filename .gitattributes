@@ -1,0 +1,6 @@
+# Scripts de shell e hooks sempre com LF: com autocrlf=true (o padrão desta máquina) o bash quebra
+# em CRLF ("$'': command not found").
+*.sh        text eol=lf
+.githooks/* text eol=lf
+# Migrations sempre com LF: o hash do runner já ignora o fim de linha, mas o arquivo fica igual em toda máquina.
+*.sql       text eol=lf
