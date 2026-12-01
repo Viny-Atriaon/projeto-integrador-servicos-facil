@@ -1,0 +1,156 @@
+/*
+ * Microsite v2 (F13, ADR-010) — TODA cor vem das variáveis --mx-* calculadas por
+ * src/lib/microsite/tema.ts. Nada de branco/cinza fixo aqui: é isso que faz a cor "pegar".
+ * Layout escolhido em [data-mx-layout] na raiz.
+ */
+.mx {
+  background: var(--mx-fundo);
+  color: var(--mx-texto);
+  font-family: var(--mx-fonte-texto);
+}
+.mx-titulo,
+.mx h1,
+.mx h2 {
+  font-family: var(--mx-fonte-titulo);
+}
+.mx-h2 { color: var(--mx-titulo); }
+.mx-suave { color: var(--mx-texto-suave); }
+.mx-link { color: var(--mx-link); }
+.mx-traco { background: var(--mx-destaque); }
+.mx-alt { background: var(--mx-superficie); }
+
+.mx-card {
+  background: var(--mx-fundo);
+  border: 1px solid var(--mx-borda);
+  border-radius: var(--mx-raio);
+}
+.mx-alt .mx-card { background: var(--mx-fundo); }
+.mx-card-acento { border-top: 3px solid var(--mx-destaque); }
+.mx-card-lateral { border-left: 4px solid var(--mx-destaque); }
+.mx-icone {
+  background: var(--mx-destaque-suave);
+  border-radius: calc(var(--mx-raio) * 0.8);
+}
+.mx-raio { border-radius: var(--mx-raio); }
+
+.mx-btn-primario {
+  background: var(--mx-primaria);
+  color: var(--mx-primaria-texto);
+  border-radius: 9999px;
+}
+.mx-btn-destaque {
+  background: var(--mx-destaque);
+  color: var(--mx-destaque-texto);
+  border-radius: 9999px;
+}
+.mx-btn-contorno {
+  border: 2px solid var(--mx-titulo);
+  color: var(--mx-titulo);
+  border-radius: 9999px;
+}
+
+.mx-faixa { background: linear-gradient(90deg, var(--mx-primaria), var(--mx-destaque)); }
+.mx-cta {
+  background: linear-gradient(135deg, var(--mx-hero-de), var(--mx-hero-ate));
+  color: var(--mx-hero-texto);
+}
+
+/* ── Capa (hero) por layout ─────────────────────────────────────────────── */
+.mx-hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--mx-hero-texto);
+  background: linear-gradient(135deg, var(--mx-hero-de), var(--mx-hero-ate));
+}
+.mx-hero-sombra { text-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
+.mx-hero[data-banner='1'] {
+  color: #ffffff;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.55)),
+    var(--mx-banner) center / cover;
+}
+
+[data-mx-layout='moderno'] .mx-hero {
+  color: var(--mx-texto);
+  background: var(--mx-fundo);
+}
+[data-mx-layout='moderno'] .mx-hero h1 { color: var(--mx-titulo); }
+[data-mx-layout='moderno'] .mx-hero-blob {
+  position: absolute;
+  inset: auto -10% -30% auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: var(--mx-destaque-suave);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+[data-mx-layout='minimalista'] .mx-hero {
+  color: var(--mx-texto);
+  background: var(--mx-fundo);
+  border-bottom: 1px solid var(--mx-borda);
+}
+[data-mx-layout='minimalista'] .mx-alt { background: var(--mx-fundo); border-top: 1px solid var(--mx-borda); }
+[data-mx-layout='minimalista'] .mx-card { box-shadow: none; }
+
+[data-mx-layout='impacto'] .mx-hero { min-height: 82vh; display: flex; align-items: center; }
+[data-mx-layout='impacto'] .mx-hero[data-banner='1'] {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--mx-hero-de) 70%, transparent), rgb(0 0 0 / 0.75)),
+    var(--mx-banner) center / cover;
+}
+[data-mx-layout='impacto'] .mx-hero h1 { letter-spacing: -0.02em; }
+
+/* ── Efeitos (F14): nenhum | suave (padrão) | dinamico ─────────────────────
+ * Sempre desligados com "reduzir movimento" do sistema (prefers-reduced-motion). */
+.mx-elevar { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.mx-elevar:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.35); }
+.mx-zoom { transition: transform 0.5s ease; }
+.group:hover .mx-zoom { transform: scale(1.08); }
+
+[data-mx-efeitos='nenhum'] .reveal,
+[data-mx-efeitos='nenhum'] .reveal.is-visible {
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+[data-mx-efeitos='nenhum'] .anim-hero-title,
+[data-mx-efeitos='nenhum'] .anim-hero-sub,
+[data-mx-efeitos='nenhum'] .anim-hero-cta,
+[data-mx-efeitos='nenhum'] .anim-float { animation: none !important; }
+[data-mx-efeitos='nenhum'] .mx-elevar:hover,
+[data-mx-efeitos='nenhum'] .group:hover .mx-zoom { transform: none; }
+
+@keyframes mx-degrade {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+[data-mx-efeitos='dinamico'] .mx-hero[data-banner='0'],
+[data-mx-efeitos='dinamico'] .mx-cta {
+  background-size: 220% 220%;
+  animation: mx-degrade 14s ease infinite;
+}
+[data-mx-layout='moderno'][data-mx-efeitos='dinamico'] .mx-hero,
+[data-mx-layout='minimalista'][data-mx-efeitos='dinamico'] .mx-hero { animation: none; }
+[data-mx-efeitos='dinamico'] .mx-elevar:hover { transform: translateY(-8px) scale(1.02); }
+[data-mx-efeitos='dinamico'] .mx-card-acento { position: relative; overflow: hidden; }
+[data-mx-efeitos='dinamico'] .mx-card-acento::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.18) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+[data-mx-efeitos='dinamico'] .mx-card-acento:hover::after { transform: translateX(100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-elevar, .mx-zoom { transition: none; }
+  .mx-elevar:hover, .group:hover .mx-zoom { transform: none; }
+  [data-mx-efeitos='dinamico'] .mx-hero,
+  [data-mx-efeitos='dinamico'] .mx-cta { animation: none; }
+  [data-mx-efeitos='dinamico'] .mx-card-acento::after { display: none; }
+}

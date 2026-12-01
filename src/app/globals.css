@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 213 47% 18%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214 32% 91%;
+    --ring: 142 71% 45%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Safe areas (iOS notch) */
+  @supports (padding: max(0px)) {
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  /* Tipografia base */
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  /* ── Botões ─────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50 active:scale-[.97];
+  }
+  /* CTA principal — Verde */
+  .btn-accent {
+    @apply btn bg-accent-500 text-white shadow-green hover:bg-accent-600
+           focus-visible:ring-accent-500;
+  }
+  /* Primário — Azul Navy */
+  .btn-primary {
+    @apply btn bg-brand-500 text-white shadow-navy hover:bg-brand-600
+           focus-visible:ring-brand-500;
+  }
+  /* Outline neutro */
+  .btn-outline {
+    @apply btn border-2 border-gray-200 bg-white text-gray-700
+           hover:border-gray-300 hover:bg-gray-50 focus-visible:ring-gray-400;
+  }
+  /* Outline Navy */
+  .btn-navy {
+    @apply btn border-2 border-brand-500 text-brand-500
+           hover:bg-brand-50 focus-visible:ring-brand-500;
+  }
+
+  /* ── Inputs ─────────────────────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl border-2 border-gray-200 bg-white px-4 py-2.5 text-sm
+           text-gray-900 transition-all duration-200 placeholder:text-gray-400
+           focus:border-brand-500 focus:outline-none focus:ring-0
+           hover:border-gray-300;
+  }
+
+  /* ── Cards ──────────────────────────────────────────────────────── */
+  .card-base {
+    @apply rounded-2xl border border-gray-100 bg-white shadow-card
+           transition-all duration-200 hover:shadow-card-md;
+  }
+
+  /* ── Badge de status ─────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold;
+  }
+  .badge-navy    { @apply badge bg-brand-500/10 text-brand-600; }
+  .badge-green   { @apply badge bg-accent-500/10 text-accent-700; }
+  .badge-green   { @apply badge bg-success-50 text-success-700; }
+  .badge-amber   { @apply badge bg-amber-50 text-amber-700; }
+  .badge-gray    { @apply badge bg-gray-100 text-gray-600; }
+}
+
+/* ── Acessibilidade: foco visível ────────────────────────────────── */
+*:focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+}
+
+/* ── Scroll suave ────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Loading skeleton ────────────────────────────────────────────── */
+.skeleton {
+  @apply animate-pulse rounded-xl bg-gray-200;
+}
+
+/* =====================================================================
+   Animações do microsite (entrada ao rolar + movimento)
+   ===================================================================== */
+@keyframes sf-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sf-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes sf-zoom-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes sf-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.reveal { opacity: 0; will-change: opacity, transform; }
+.reveal.is-visible       { animation: sf-fade-up  0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal-zoom.is-visible  { animation: sf-zoom-in  0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal-fade.is-visible  { animation: sf-fade-in  0.8s ease forwards; }
+
+.anim-hero-title { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-hero-sub   { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+.anim-hero-cta   { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.30s both; }
+.anim-float      { animation: sf-float 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal.is-visible, .reveal-zoom.is-visible,
+  .reveal-fade.is-visible, .anim-hero-title, .anim-hero-sub,
+  .anim-hero-cta, .anim-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =====================================================================
+   Animações do microsite (entrada ao rolar + movimento)
+   ===================================================================== */
+@keyframes sf-fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sf-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes sf-zoom-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes sf-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Estado inicial: escondido até entrar na viewport */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  animation: sf-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.reveal-zoom.is-visible {
+  animation: sf-zoom-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.reveal-fade.is-visible {
+  animation: sf-fade-in 0.8s ease forwards;
+}
+
+/* Entrada imediata (ex.: hero, sem esperar scroll) */
+.anim-hero-title { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-hero-sub   { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+.anim-hero-cta   { animation: sf-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both; }
+.anim-float      { animation: sf-float 3s ease-in-out infinite; }
+
+/* Respeita quem prefere menos movimento (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .reveal.is-visible,
+  .reveal-zoom.is-visible,
+  .reveal-fade.is-visible,
+  .anim-hero-title,
+  .anim-hero-sub,
+  .anim-hero-cta,
+  .anim-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
