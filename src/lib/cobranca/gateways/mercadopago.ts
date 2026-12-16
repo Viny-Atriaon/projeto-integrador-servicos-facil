@@ -11,7 +11,7 @@
  * não muda nada que a API não confirme — e a máquina do banco descarta evento repetido.
  *
  * ⚠️ A confirmar no sandbox (F10 fechou sem conta de teste): formato do `ts` e se o `data.id` dos tópicos
- * de assinatura chega na URL — ver ESTADO › Roteiro do Mercado Pago.
+ * de assinatura chega na URL.
  */
 import 'server-only';
 import crypto from 'node:crypto';

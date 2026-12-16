@@ -2,7 +2,7 @@
 > Data: 2026-11-15 · Status: aceito (valores iniciais provisórios — eu ajusto no painel) · Decisor: Vinicius Dourado
 
 ## Contexto
-O Vinicius quer, no super admin, criar, ocultar, excluir e publicar pacotes que ativam funcionalidades
+Quero, no super admin, criar, ocultar, excluir e publicar pacotes que ativam funcionalidades
 no sistema. Hoje `planos` tem `features` (texto de vitrine) e `acessos` (JSON livre) que nenhum código
 consulta: o pacote não libera nem bloqueia nada.
 

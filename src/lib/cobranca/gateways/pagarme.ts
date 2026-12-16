@@ -86,7 +86,7 @@ async function linkDoBoleto(c: Credenciais, subscriptionId: string): Promise<str
     return cobranca.last_transaction?.pdf ?? cobranca.last_transaction?.url;
   } catch (e) {
     // sem o link a assinatura segue criada (pendente); a pessoa cai em "Minha assinatura". Se o Pagar.me
-    // envia o boleto por e-mail depende da configuração da conta — conferir no sandbox (ESTADO › Roteiro).
+    // envia o boleto por e-mail depende da configuração da conta — conferir no sandbox.
     logger.warn('Pagar.me: assinatura criada sem link do boleto', { erro: e instanceof Error ? e.message : String(e) });
     return undefined;
   }

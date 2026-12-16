@@ -23,4 +23,4 @@ arquivos ficam no Supabase Cloud (plano Free, região us-east-2 / Ohio — confe
 
 ## Consequências
 - `npm install`/build disputam CPU com outros sistemas: sempre `BelowNormal` e um de cada vez.
-- Enquanto não houver banco de dev, fica como pendência com exceção registrada no ESTADO.
+- Enquanto não houver banco de dev, fica como pendência com exceção registrada.

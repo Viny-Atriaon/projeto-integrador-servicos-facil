@@ -84,7 +84,7 @@ Guia para o time de ops/devops. O que fazer quando a casa pega fogo.
   apaga o dump em claro → `gdrive:Atriaon-Backups/servico-db` → retenção 7 diários + 4 semanais.
 - **A chave não está em lugar nenhum além deste servidor**: sem ela o backup não abre. Guardar cópia
   no gerenciador de senhas (pendência minha).
-- Os **arquivos** do Storage (logos, fotos, vídeos) não entram no dump — só os metadados. Ver ESTADO.
+- Os **arquivos** do Storage (logos, fotos, vídeos) não entram no dump — só os metadados.
 - Restaurar num banco de ensaio (nunca direto em produção):
   1. `openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in X.dump.enc -out X.dump -pass file:C:\atriaon-ops\servico-backup.key`
   2. Postgres 17.6 descartável + `scripts/db/preparar-restore.sql` (papéis e extensões que o dump não leva)
