@@ -3,7 +3,7 @@
 - **Status:** aceito · **Data:** 2026-11-15 · **Fase:** F13 · **Decisor:** Vinicius Dourado
 
 ## Contexto
-Queixa do Vinicius: no construtor de microsite "a cor não pega". Diagnóstico (2026-11-15): as duas
+Problema que notei: no construtor de microsite "a cor não pega". Diagnóstico (2026-11-15): as duas
 cores do prestador entravam só em alguns pontos (faixa do topo, capa, títulos, alguns botões); fundo,
 cartões, textos e bordas eram fixos (`bg-white`, `bg-gray-50`, `text-gray-*`). E a capa usava texto
 branco sempre, ilegível com cor clara. Não havia layout, fonte nem modo escuro.
@@ -38,4 +38,4 @@ branco sempre, ilegível com cor clara. Não havia layout, fonte nem modo escuro
   da lista do `next/image`).
 - Microsite de anúncio **pendente de moderação** continua 404 para visitante (a política de leitura de
   `prestadores` só mostra anúncio ativo). Comportamento mantido de propósito: não publicar conteúdo não
-  moderado. Hoje os 2 microsites ativos são de anúncios pendentes (moderação = Vinicius).
+  moderado. Hoje os 2 microsites ativos são de anúncios pendentes (moderação = eu).

@@ -3,7 +3,7 @@
  * Sentry. Feito à mão em vez do SDK: são ~60 linhas contra um pacote grande que reescreve a build
  *.
  *
- * - Sem `GLITCHTIP_DSN` não faz nada (pendência do Vinicius: criar o projeto e passar o DSN).
+ * - Sem `GLITCHTIP_DSN` não faz nada (pendente: criar o projeto e passar o DSN).
  * - Nunca lança e nunca segura a resposta: tempo limite de 2 s, falha só vira log.
  * - Mascara e-mail, telefone e segredos com a mesma regra do logger.
  */

@@ -1,5 +1,5 @@
 # ADR-004: Pacotes, funcionalidades e direitos de acesso
-> Data: 2026-11-15 · Status: aceito (valores iniciais provisórios — o Vinicius ajusta no painel) · Decisor: Vinicius Dourado
+> Data: 2026-11-15 · Status: aceito (valores iniciais provisórios — eu ajusto no painel) · Decisor: Vinicius Dourado
 
 ## Contexto
 O Vinicius quer, no super admin, criar, ocultar, excluir e publicar pacotes que ativam funcionalidades
@@ -21,7 +21,7 @@ consulta: o pacote não libera nem bloqueia nada.
    Limite contado com verificação atômica no banco.
 4. **Entrada:** existe um pacote grátis padrão (marcado `padrao_gratis`). Teste grátis de pacote pago
    é configurável por pacote (`dias_teste`, 0 = sem teste). Valores iniciais: pacote grátis com 1
-   anúncio e microsite básico; 0 dias de teste. O Vinicius não escolheu na entrevista de 2026-11-15:
+   anúncio e microsite básico; 0 dias de teste. Não defini isso em 2026-11-15:
    ficou configurável no painel, com a recomendação como padrão.
 
 ## Alternativas rejeitadas

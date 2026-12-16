@@ -2,7 +2,7 @@
 > Data: 2026-11-15 · Status: aceito · Decisor: Vinicius Dourado
 
 ## Contexto
-O Vinicius pediu, em 2026-11-15: link + API oficial, e também a opção de usar APIs não oficiais,
+Pedi, em 2026-11-15: link + API oficial, e também a opção de usar APIs não oficiais,
 além do link com mensagens prontas.
 
 ## Decisão
@@ -19,7 +19,7 @@ Os modos 2 e 3 implementam a mesma interface (`ProvedorWhatsApp`: enviar, valida
 mensagem recebida), então as conversas no painel não dependem do modo.
 
 ## Alternativas rejeitadas
-- Só API oficial — o Vinicius pediu também as não oficiais.
+- Só API oficial — pedi também as não oficiais.
 - Evolution do servidor como padrão para todos — memória e CPU do host de produção.
 
 ## Consequências

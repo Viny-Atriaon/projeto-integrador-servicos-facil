@@ -183,7 +183,7 @@ drop trigger if exists trg_limite_fotos on public.prestador_fotos;
 create trigger trg_limite_fotos before insert on public.prestador_fotos
   for each row execute function public.checar_limite_fotos();
 
--- ── Pacote grátis padrão (ADR-004: valores iniciais, o Vinicius ajusta no painel) ───────────
+-- ── Pacote grátis padrão (ADR-004: valores iniciais, eu ajusto no painel) ───────────
 insert into public.planos (nome, slug, descricao, valor_mensal, valor_anual, status, padrao_gratis, ordem, features, direitos)
 select 'Grátis', 'gratis', 'Para começar: seu anúncio no marketplace e um site simples.', 0, 0, 'publicado', true, 0,
        '["1 anúncio no marketplace", "Site próprio básico", "Orçamentos e clientes"]'::jsonb,

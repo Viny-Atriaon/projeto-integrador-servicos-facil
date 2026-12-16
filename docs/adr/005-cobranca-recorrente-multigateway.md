@@ -1,8 +1,8 @@
 # ADR-005: Cobrança recorrente com vários gateways
-> Data: 2026-11-15 · Status: aceito (carência inicial provisória — o Vinicius ajusta no painel) · Decisor: Vinicius Dourado
+> Data: 2026-11-15 · Status: aceito (carência inicial provisória — eu ajusto no painel) · Decisor: Vinicius Dourado
 
 ## Contexto
-O Vinicius quer cobrança automática pronta para conectar e ativar com Asaas, Stripe, Mercado Pago,
+Quero cobrança automática pronta para conectar e ativar com Asaas, Stripe, Mercado Pago,
 PayPal e "algum outro que fizer sentido". O código atual cobra só pagamento avulso (patrocínio) e
 ativa assinatura por gatilho de banco na transação paga, sem renovação nem inadimplência.
 
@@ -18,7 +18,7 @@ ativa assinatura por gatilho de banco na transação paga, sem renovação nem i
    pagamento confirmado. Evento fora de ordem ou repetido (mesmo `provider` + `event_id`) não muda nada.
 4. **Inadimplência:** falhou a cobrança → `em_carencia` por N dias (configuração global, padrão 7),
    avisando por e-mail e no painel; vencida a carência → `suspensa` e o prestador cai para o pacote
-   grátis. Nada é apagado. O Vinicius não escolheu na entrevista: ficou configurável, padrão = recomendado.
+   grátis. Nada é apagado. Não defini isso na época: ficou configurável, padrão = recomendado.
 5. **Credenciais** cifradas em `gateway_configs` (só chave de serviço), com modo `sandbox`/`producao`,
    botão "testar conexão" e segredo de webhook por gateway.
 6. **Reconciliação diária** consulta no gateway as assinaturas ativas/em carência e corrige o espelho.
@@ -28,14 +28,14 @@ ativa assinatura por gatilho de banco na transação paga, sem renovação nem i
 ## Alternativas rejeitadas
 - Cobrança recorrente feita por nós (cobrar todo mês um pagamento avulso) — guardar cartão é PCI;
   gateways já fazem retentativa e cobrança automática.
-- Um gateway só — o Vinicius quer escolha; a interface única mantém o custo marginal baixo.
+- Um gateway só — quero escolha; a interface única mantém o custo marginal baixo.
 
 ## Consequências
-- Cada gateway exige a conta do Vinicius para validar em sandbox; sem credencial o adaptador fica
+- Cada gateway exige a minha conta para validar em sandbox; sem credencial o adaptador fica
   pronto e testado com respostas simuladas, mas desligado.
 - Troca de pacote vale no próximo ciclo (proration fora do escopo). No MVP, quem tem assinatura ativa
   cancela e assina o outro pacote (o checkout recusa uma segunda assinatura viva).
-- **Provisório (2026-11-15, confirmar com o Vinicius):** cupom vale para todas as cobranças da assinatura
+- **Provisório (2026-11-15):** cupom vale para todas as cobranças da assinatura
   enquanto ela durar (o valor com desconto vai para o gateway). Alternativa: só na 1ª cobrança.
 - CPF/CNPJ é pedido no checkout: os gateways brasileiros exigem para emitir a cobrança.
 
@@ -61,4 +61,4 @@ ativa assinatura por gatilho de banco na transação paga, sem renovação nem i
   período PAGO (Stripe `active`); teste grátis e gateways sem esse dado devolvem só o status.
 - **Fatura zerada do Stripe** (início de teste) não é pagamento: ignorada.
 - **Não verificado contra os gateways de verdade:** tudo foi testado com respostas simuladas; cada um
-  precisa de uma rodada no sandbox com a conta do Vinicius.
+  precisa de uma rodada no sandbox com a minha conta.
